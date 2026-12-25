@@ -134,10 +134,11 @@ def test_prompt_has_selected_cards_only(advise):  # AC-05-04
 
 
 @pytest.mark.parametrize("title, items, expected", [
-    ("Бинти і крупа", ["Бинти"], ["C-MEDICINE", "C-FOOD"]),  # більше збігів – перша
+    ("Крупа і бинти", ["Бинти"], ["C-MEDICINE", "C-FOOD"]),  # більший бал – перша
     ("Крупа, бинти, куртки", [], ["C-FOOD", "C-MEDICINE"]),   # рівні бали – порядок файлу, не більше двох
     ("Дитяча суміш", [], ["C-FOOD"]),
-    ("Настільні ігри", ["Шахи"], ["C-EQUIPMENT"])])            # збігів немає
+    ("Стелаж для ліків і бинтів", ["Стелаж"], ["C-EQUIPMENT", "C-MEDICINE"]),  # позиція важить більше
+    ("Настільні ігри", ["Олівці"], ["C-EQUIPMENT"])])           # збігів немає: «олівці» – не «олія»
 def test_card_selection(title, items, expected):
     request = {"title": title, "description": "", "items": [{"name": n} for n in items]}
     assert rules.select_cards(request, CARDS) == expected

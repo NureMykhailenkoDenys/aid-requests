@@ -1,0 +1,15 @@
+{
+  "n": 20,
+  "category": "20/20",
+  "urgency": "20/20",
+  "both": "20/20",
+  "hit_at_2": "20/20",
+  "schema_valid": "N/A",
+  "fallback": "20/20",
+  "latency_ms": {
+    "median": 0.591,
+    "max": 0.923,
+    "count": 20
+  },
+  "errors": []
+}
