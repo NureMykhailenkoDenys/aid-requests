@@ -5,16 +5,16 @@
 
 ## A. Створення й читання
 - Код (app/): schemas.py, services.py, routes.py, database.py, main.py
-- Тести (tests/): conftest.py, test_requests.py
+- Тести (tests/): conftest.py, test_requests.py, test_gaps.py
 - Читати: docs/requirements.md — §4.2, §4.3, §4.5, §7; docs/api-contract.md — маршрути 3, 4, 5
-- Критерії: US-01 (AC-01-01…AC-01-05), US-02 (AC-02-01…AC-02-03)
+- Критерії: US-01 (AC-01-01…AC-01-07), US-02 (AC-02-01…AC-02-03)
 - Сценарії: T01, T02, T03, T13
 
 ## B. Зміни й стани
 - Код (app/): schemas.py, services.py, routes.py, database.py, main.py
 - Тести (tests/): test_changes.py
 - Читати: docs/requirements.md — §4.5, §4.7, §5, §6, §7; docs/api-contract.md — маршрути 6, 7
-- Критерії: US-03 (AC-03-01…AC-03-04), US-04 (AC-04-01…AC-04-04), US-06 (AC-06-01…AC-06-05)
+- Критерії: US-03 (AC-03-01…AC-03-04), US-04 (AC-04-01…AC-04-05), US-06 (AC-06-01…AC-06-06)
 - Сценарії: T07, T08, T09, T10, T14
 
 ## C. Коментарі
