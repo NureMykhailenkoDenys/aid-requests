@@ -69,6 +69,15 @@ def test_valid_provider_answer(advise):  # AC-05-04
     assert len(mock.prompts) == 1
 
 
+def test_wrong_but_allowed_labels_pass_through(advise):  # AC-05-04
+    wrong = {"category": "clothes", "urgency": "low"}  # інсулін – це medicine і high
+    advice, mock = advise(raw(**wrong))
+    assert advice["suggestion"] == {**GOOD, **wrong}
+    assert (advice["source"], advice["fallback_used"], advice["error_code"]) == ("mock", False, None)
+    assert advice["needs_review"] is True
+    assert len(mock.prompts) == 1
+
+
 @pytest.mark.parametrize("answer", [
     "Це ліки, терміново", "```json\n" + raw() + "\n```", "{", "[]", "null", "",
     raw(category="other"), raw(urgency="HIGH"), raw(urgency=3), raw(summary=""), raw(summary="   "),
