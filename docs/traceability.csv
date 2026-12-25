@@ -38,3 +38,17 @@ FR-04,US-06,AC-06-06,B,services,PATCH /requests/{id}/status,ЛР3,tests/test_gap
 FR-04,US-06,AC-06-06,B,services,PATCH /requests/{id}/status,ЛР3,tests/test_gaps.py::test_status_right_is_lost_after_unassign
 FR-02,US-08,AC-08-04,D,services,GET /requests?view=urgent,ЛР3,tests/test_scenarios.py::test_urgent_view_follows_status
 FR-06,US-07,AC-07-03,C,schemas/services,POST /requests/{id}/comments,ЛР3,tests/test_scenarios.py::test_comment_error_order
+FR-08,US-05,AC-05-01,E,triage/rules/routes,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_disabled_uses_rules
+FR-08,US-05,AC-05-02,E,triage/services,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_invalid_output_falls_back
+FR-08,US-05,AC-05-03,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_disabled_uses_rules
+FR-08,US-05,AC-05-04,E,triage/providers,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_valid_provider_answer
+FR-08,US-05,AC-05-04,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_wrong_but_allowed_labels_pass_through
+FR-08,US-05,AC-05-04,E,triage/rules,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_prompt_has_selected_cards_only
+FR-08,US-05,AC-05-05,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_invalid_output_falls_back
+FR-08,US-05,AC-05-05,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_size_limit_is_checked_in_bytes
+FR-08,US-05,AC-05-05,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_provider_failure_one_attempt
+FR-08,US-05,AC-05-06,E,services/routes,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_no_provider_call_for_missing_or_completed
+FR-08,US-05,AC-05-07,E,services,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_accept_advice_with_patch
+FR-08,US-05,AC-05-08,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_agent_finishes_at_once
+FR-08,US-05,AC-05-08,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_agent_reads_one_card
+FR-08,US-05,AC-05-09,E,triage,POST /requests/{id}/triage,ЛР4,tests/test_triage.py::test_agent_limits
