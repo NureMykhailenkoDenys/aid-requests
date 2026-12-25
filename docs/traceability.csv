@@ -29,3 +29,12 @@ FR-02,US-08,AC-08-02,D,services,GET /requests?status,T04,tests/test_filters.py::
 FR-02,US-08,AC-08-03,D,routes/schemas,GET /requests?urgency&view,T05,tests/test_filters.py::test_filter_invalid_value_422
 FR-02,US-08,AC-08-04,D,services,GET /requests?view=urgent,T06,tests/test_filters.py::test_view_urgent
 FR-04,US-06,AC-06-02,B,services,PATCH /requests/{id}/status,T10,tests/test_changes.py::test_transition_matrix
+FR-01,US-01,AC-01-06,A,database,POST+GET /requests,ЛР3,tests/test_gaps.py::test_title_with_apostrophe
+FR-01,US-01,AC-01-06,A,database,POST+GET /requests,ЛР3,tests/test_gaps.py::test_item_and_comment_with_apostrophe
+FR-01,US-01,AC-01-07,A,schemas/database,POST /requests,ЛР3,tests/test_gaps.py::test_item_accepted_boundaries
+FR-01,US-01,AC-01-07,A,schemas,POST /requests,ЛР3,tests/test_gaps.py::test_item_name_121_is_rejected
+FR-03,US-04,AC-04-05,B,schemas/services,PATCH /requests/{id},ЛР3,tests/test_gaps.py::test_patch_three_fields
+FR-04,US-06,AC-06-06,B,services,PATCH /requests/{id}/status,ЛР3,tests/test_gaps.py::test_status_right_moves_to_new_responsible
+FR-04,US-06,AC-06-06,B,services,PATCH /requests/{id}/status,ЛР3,tests/test_gaps.py::test_status_right_is_lost_after_unassign
+FR-02,US-08,AC-08-04,D,services,GET /requests?view=urgent,ЛР3,tests/test_scenarios.py::test_urgent_view_follows_status
+FR-06,US-07,AC-07-03,C,schemas/services,POST /requests/{id}/comments,ЛР3,tests/test_scenarios.py::test_comment_error_order
