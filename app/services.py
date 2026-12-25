@@ -24,6 +24,21 @@ class Conflict(Exception):
     """Операція суперечить стану запиту -> 409."""
 
 
+def matches_status(request, value):
+    """value=None - не фільтрувати; інакше точне порівняння. Вхід не змінюється."""
+    raise NotImplementedError
+
+
+def matches_urgency(request, value):
+    """value=None - не фільтрувати; інакше точне порівняння. Вхід не змінюється."""
+    raise NotImplementedError
+
+
+def is_urgent(request):
+    """Терміновий запит (BR-10): висока терміновість і робота ще триває."""
+    return request["urgency"] == "high" and request["status"] not in COMPLETED
+
+
 def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -43,9 +58,13 @@ class RequestService:
                 [i.model_dump() for i in data.items], utc_now())
             return database.select_request(conn, request_id)
 
-    def list_requests(self):
+    def list_requests(self, status=None, urgency=None, urgent_only=False):
         with self.db.transaction() as conn:
-            return database.select_requests(conn)
+            requests = database.select_requests(conn)
+        # фільтри діють разом (AND); даних мало, тому відбір виконується в Python
+        return [r for r in requests
+                if matches_status(r, status) and matches_urgency(r, urgency)
+                and (not urgent_only or is_urgent(r))]
 
     def get_request(self, request_id):
         with self.db.transaction() as conn:

@@ -1,9 +1,16 @@
 """HTTP-маршрути (docs/api-contract.md)."""
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Path, Request
 
-from app.schemas import CommentCreate, RequestCreate, RequestPatch, StatusChange
+from app.schemas import (
+    CommentCreate,
+    RequestCreate,
+    RequestPatch,
+    Status,
+    StatusChange,
+    Urgency,
+)
 from app.services import RequestService
 
 router = APIRouter()
@@ -33,8 +40,9 @@ def create_request(body: RequestCreate, service: Service):
 
 
 @router.get("/requests")
-def list_requests(service: Service):
-    return service.list_requests()
+def list_requests(service: Service, status: Status | None = None, urgency: Urgency | None = None,
+                  view: Literal["all", "urgent"] = "all"):
+    return service.list_requests(status, urgency, urgent_only=view == "urgent")
 
 
 @router.get("/requests/{request_id}")
