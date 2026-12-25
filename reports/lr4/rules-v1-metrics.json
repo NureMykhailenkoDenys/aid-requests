@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "category": "15/20",
+  "urgency": "12/20",
+  "both": "8/20",
+  "hit_at_2": "17/20",
+  "schema_valid": "N/A",
+  "fallback": "20/20",
+  "latency_ms": {
+    "median": 0.339,
+    "max": 0.639,
+    "count": 20
+  },
+  "errors": [
+    "REQ-03: food/medium, еталон food/low, картки ['C-FOOD']",
+    "REQ-05: food/medium, еталон food/high, картки ['C-FOOD']",
+    "REQ-06: medicine/medium, еталон medicine/high, картки ['C-MEDICINE']",
+    "REQ-07: medicine/medium, еталон medicine/high, картки ['C-MEDICINE']",
+    "REQ-10: equipment/low, еталон medicine/low, картки ['C-EQUIPMENT']",
+    "REQ-13: clothes/medium, еталон clothes/low, картки ['C-CLOTHES']",
+    "REQ-14: medicine/medium, еталон clothes/medium, картки ['C-MEDICINE', 'C-CLOTHES']",
+    "REQ-15: clothes/medium, еталон clothes/low, картки ['C-CLOTHES', 'C-EQUIPMENT']",
+    "REQ-16: food/medium, еталон equipment/medium, картки ['C-FOOD', 'C-EQUIPMENT']",
+    "REQ-17: equipment/medium, еталон equipment/high, картки ['C-EQUIPMENT']",
+    "REQ-18: medicine/low, еталон equipment/low, картки ['C-MEDICINE']",
+    "REQ-20: food/medium, еталон equipment/low, картки ['C-FOOD']"
+  ]
+}

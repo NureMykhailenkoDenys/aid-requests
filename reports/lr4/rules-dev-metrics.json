@@ -1,0 +1,15 @@
+{
+  "n": 4,
+  "category": "4/4",
+  "urgency": "4/4",
+  "both": "4/4",
+  "hit_at_2": "4/4",
+  "schema_valid": "N/A",
+  "fallback": "4/4",
+  "latency_ms": {
+    "median": 0.216,
+    "max": 0.52,
+    "count": 4
+  },
+  "errors": []
+}
