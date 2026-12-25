@@ -52,6 +52,7 @@ Invoke-RestMethod "http://127.0.0.1:8000/requests?view=urgent"
 | [docs/ai-log.md](docs/ai-log.md) | Журнал використання AI |
 | [docs/lab-01.md](docs/lab-01.md) | Звіт ЛР1 |
 | [docs/lab-02.md](docs/lab-02.md), [docs/experiment-lr2.csv](docs/experiment-lr2.csv) | Звіт ЛР2, протокол мікроексперименту |
+| [docs/lab-03.md](docs/lab-03.md), [reports/lr3/](reports/lr3/) | Звіт ЛР3, мутації, покриття, Bandit |
 
 ## Навчальні обмеження
 
