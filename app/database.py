@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 """
 
+REQUEST_SELECT = ("SELECT id, title, description, status, category, urgency, responsible_id, "
+                  "author_id, created_at FROM requests")
 VOLUNTEERS = [(1, "Волонтер А"), (2, "Волонтер Б"), (3, "Волонтер В")]
 
 
@@ -78,3 +80,28 @@ class Database:
 
 def select_volunteers(conn):
     return [dict(r) for r in conn.execute("SELECT id, name FROM volunteers ORDER BY id")]
+
+
+def insert_request(conn, title, description, author_id, items, created_at):
+    request_id = conn.execute(
+        "INSERT INTO requests (title, description, author_id, created_at) VALUES (?, ?, ?, ?)",
+        (title, description, author_id, created_at)).lastrowid
+    conn.executemany(
+        "INSERT INTO items (request_id, name, quantity, unit) VALUES (?, ?, ?, ?)",
+        [(request_id, i["name"], i["quantity"], i["unit"]) for i in items])
+    return request_id
+
+
+def with_items(conn, row):
+    items = conn.execute(
+        "SELECT id, name, quantity, unit FROM items WHERE request_id = ? ORDER BY id", (row["id"],))
+    return {**dict(row), "items": [dict(i) for i in items]}
+
+
+def select_request(conn, request_id):
+    row = conn.execute(REQUEST_SELECT + " WHERE id = ?", (request_id,)).fetchone()
+    return with_items(conn, row) if row else None
+
+
+def select_requests(conn):
+    return [with_items(conn, r) for r in conn.execute(REQUEST_SELECT + " ORDER BY id").fetchall()]
