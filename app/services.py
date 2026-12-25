@@ -31,7 +31,7 @@ def matches_status(request, value):
 
 def matches_urgency(request, value):
     """value=None - не фільтрувати; інакше точне порівняння. Вхід не змінюється."""
-    raise NotImplementedError
+    return value is None or request["urgency"] == value
 
 
 def is_urgent(request):
