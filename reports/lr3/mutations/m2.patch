@@ -1,0 +1,43 @@
+diff --git a/app/schemas.py b/app/schemas.py
+index eedb9bc..f6dd937 100644
+--- a/app/schemas.py
++++ b/app/schemas.py
+@@ -60,7 +60,7 @@ class RequestPatch(StrictModel):
+     # типове None не перевіряється: пропущене поле допустиме, явний null -> 422 (розділ 6)
+     category: Category = None
+     urgency: Urgency = None
+-    responsible_id: VolunteerId | None = None
++    responsible_id: int | None = None
+ 
+     @model_validator(mode="after")
+     def check_not_empty(self):
+diff --git a/app/services.py b/app/services.py
+index e1a980f..517b298 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -1,6 +1,8 @@
+ """Правила обліку запитів (docs/requirements.md)."""
+ from datetime import datetime, timezone
+ 
++from fastapi import HTTPException
++
+ from app import database
+ 
+ # дозволені переходи (розділ 5.1); повтор поточного статусу переходом не є
+@@ -77,9 +79,13 @@ class RequestService:
+             request = self._existing(conn, request_id)
+             if request["status"] in COMPLETED:
+                 raise Conflict("Completed request cannot be changed")
+-            updated = {**request, **data.model_dump(exclude_unset=True)}
+-            database.update_request(conn, updated)
+-            return updated
++        for name, value in data.model_dump(exclude_unset=True).items():
++            if name == "responsible_id" and value not in (None, 1, 2, 3):
++                raise HTTPException(422, "unknown volunteer, expected 1, 2 or 3")
++            request = {**request, name: value}
++            with self.db.transaction(write=True) as conn:
++                database.update_request(conn, request)
++        return request
+ 
+     def change_status(self, request_id, data):
+         with self.db.transaction(write=True) as conn:

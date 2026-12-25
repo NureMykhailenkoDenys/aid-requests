@@ -1,0 +1,4 @@
+mutation,T0_detected,T0_summary,T0_failed,T1_detected,T1_summary,T1_failed
+M1,yes,"2 failed, 124 passed in 6.88s",tests/test_changes.py::test_delivered_cannot_reopen tests/test_changes.py::test_transition_matrix[DELIVERED-NEW],yes,"2 failed, 136 passed in 7.69s",tests/test_changes.py::test_delivered_cannot_reopen tests/test_changes.py::test_transition_matrix[DELIVERED-NEW]
+M2,yes,"1 failed, 125 passed in 6.95s",tests/test_changes.py::test_patch_atomic_on_null[body2],yes,"2 failed, 136 passed in 7.71s",tests/test_changes.py::test_patch_atomic_on_null[body2] tests/test_gaps.py::test_patch_three_fields[last_invalid]
+M3,no,126 passed in 6.86s,,yes,"1 failed, 137 passed in 7.82s",tests/test_gaps.py::test_title_with_apostrophe

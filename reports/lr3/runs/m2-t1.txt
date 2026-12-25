@@ -1,0 +1,62 @@
+........F............................................................... [ 52%]
+.................F................................................       [100%]
+================================== FAILURES ===================================
+______________________ test_patch_atomic_on_null[body2] _______________________
+
+client = <starlette.testclient.TestClient object at 0x000001695467D3D0>
+make = <function make.<locals>._make at 0x0000016954688F40>
+body = {'category': 'food', 'responsible_id': 4}
+
+    @pytest.mark.parametrize("body", [
+        {"urgency": "high", "category": None},
+        {"category": "food", "urgency": None},
+        {"category": "food", "responsible_id": 4},
+        {"urgency": "high", "status": "APPROVED"},
+    ])
+    def test_patch_atomic_on_null(client, make, body):  # T07, AC-04-02
+        before = make()
+        assert client.patch(f"/requests/{before['id']}", json=body).status_code == 422
+>       assert read(client, before["id"]) == before
+E       AssertionError: assert {'id': 1, 'ti...': 'NEW', ...} == {'id': 1, 'ti...': 'NEW', ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'category': 'food'} != {'category': None}
+E         Use -v to get more diff
+
+tests\test_changes.py:79: AssertionError
+____________________ test_patch_three_fields[last_invalid] ____________________
+
+client = <starlette.testclient.TestClient object at 0x00000169547E8110>
+make = <function make.<locals>._make at 0x000001695468BB00>, responsible_id = 4
+code = 422
+
+    @pytest.mark.parametrize("responsible_id, code", [(2, 200), (4, 422)],
+                             ids=["all_valid", "last_invalid"])
+    def test_patch_three_fields(client, make, responsible_id, code):  # AC-04-05
+        url = f"/requests/{make()['id']}"
+        initial = {"category": "food", "urgency": "low", "responsible_id": 1}
+        patch(client, url, initial)
+        before = read(client, url)
+        assert {k: before[k] for k in THREE_FIELDS} == initial
+    
+        change = {"category": "clothes", "urgency": "high", "responsible_id": responsible_id}
+        r = client.patch(url, json=change)
+    
+        assert r.status_code == code, r.text
+        after = read(client, url)
+        expected = change if code == 200 else initial
+>       assert {k: after[k] for k in THREE_FIELDS} == expected
+E       AssertionError: assert {'category': ...nsible_id': 1} == {'category': ...nsible_id': 1}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'urgency': 'high'} != {'urgency': 'low'}
+E         {'category': 'clothes'} != {'category': 'food'}
+E         Use -v to get more diff
+
+tests\test_gaps.py:76: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_changes.py::test_patch_atomic_on_null[body2] - AssertionErr...
+FAILED tests/test_gaps.py::test_patch_three_fields[last_invalid] - AssertionE...
+2 failed, 136 passed in 7.71s

@@ -1,0 +1,37 @@
+.........................F......................F....................... [ 52%]
+..................................................................       [100%]
+================================== FAILURES ===================================
+________________________ test_delivered_cannot_reopen _________________________
+
+client = <starlette.testclient.TestClient object at 0x000002255797E090>
+make_in = <function make_in.<locals>._make_in at 0x0000022557A27B00>
+
+    def test_delivered_cannot_reopen(client, make_in):  # T10, AC-06-02
+        before = make_in("DELIVERED")
+        r = set_status(client, before["id"], "NEW")
+>       assert r.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_changes.py:120: AssertionError
+____________________ test_transition_matrix[DELIVERED-NEW] ____________________
+
+client = <starlette.testclient.TestClient object at 0x000002255798B260>
+make_in = <function make_in.<locals>._make_in at 0x00000225579D2FC0>
+current = 'DELIVERED', new = 'NEW'
+
+    @pytest.mark.parametrize("new", STATUSES)
+    @pytest.mark.parametrize("current", STATUSES)
+    def test_transition_matrix(client, make_in, current, new):  # T09, T10, розділ 5.1
+        before = make_in(current)
+        ok = current == new or (current, new) in ALLOWED
+>       assert set_status(client, before["id"], new).status_code == (200 if ok else 409)
+E       AssertionError: assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = set_status(<starlette.testclient.TestClient object at 0x000002255798B260>, 1, 'NEW')
+
+tests\test_changes.py:160: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_changes.py::test_delivered_cannot_reopen - assert 200 == 409
+FAILED tests/test_changes.py::test_transition_matrix[DELIVERED-NEW] - Asserti...
+2 failed, 136 passed in 7.69s

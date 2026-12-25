@@ -1,0 +1,30 @@
+........F............................................................... [ 57%]
+......................................................                   [100%]
+================================== FAILURES ===================================
+______________________ test_patch_atomic_on_null[body2] _______________________
+
+client = <starlette.testclient.TestClient object at 0x000001E81C811C40>
+make = <function make.<locals>._make at 0x000001E81C7ECD60>
+body = {'category': 'food', 'responsible_id': 4}
+
+    @pytest.mark.parametrize("body", [
+        {"urgency": "high", "category": None},
+        {"category": "food", "urgency": None},
+        {"category": "food", "responsible_id": 4},
+        {"urgency": "high", "status": "APPROVED"},
+    ])
+    def test_patch_atomic_on_null(client, make, body):  # T07, AC-04-02
+        before = make()
+        assert client.patch(f"/requests/{before['id']}", json=body).status_code == 422
+>       assert read(client, before["id"]) == before
+E       AssertionError: assert {'id': 1, 'ti...': 'NEW', ...} == {'id': 1, 'ti...': 'NEW', ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'category': 'food'} != {'category': None}
+E         Use -v to get more diff
+
+tests\test_changes.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_changes.py::test_patch_atomic_on_null[body2] - AssertionErr...
+1 failed, 125 passed in 6.95s

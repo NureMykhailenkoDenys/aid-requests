@@ -1,0 +1,3 @@
+до PATCH:    {'category': 'food', 'urgency': 'low', 'responsible_id': 1}
+PATCH: 422
+після GET:   {'category': 'clothes', 'urgency': 'high', 'responsible_id': 1}

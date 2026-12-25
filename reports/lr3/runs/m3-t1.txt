@@ -1,0 +1,138 @@
+........................................................................ [ 52%]
+............F.....................................................       [100%]
+================================== FAILURES ===================================
+_________________________ test_title_with_apostrophe __________________________
+
+client = <starlette.testclient.TestClient object at 0x000001FD0F251460>
+make = <function make.<locals>._make at 0x000001FD0F1D25C0>
+
+    def test_title_with_apostrophe(client, make):  # AC-01-06
+        for title in ("Save button", "O'Brien", "П'ять наборів для сім’ї"):
+>           request = make(title=title)
+                      ^^^^^^^^^^^^^^^^^
+
+tests\test_gaps.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:25: in _make
+    r = client.post("/requests", json=body)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\staging\.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\..\..\staging\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\httpx\_client.py:928: in send
+    raise exc
+..\..\..\staging\.venv\Lib\site-packages\httpx\_client.py:922: in send
+    response.read()
+..\..\..\staging\.venv\Lib\site-packages\httpx\_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\httpx\_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\httpx\_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\httpx\_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\..\..\staging\.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\applications.py:1222: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\staging\.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\staging\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:2965: in app
+    await route.handle(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:1951: in _handle_selected
+    await original_route.handle(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:1379: in handle
+    await effective_context.app(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:179: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\staging\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\staging\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:165: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:769: in app
+    raw_response = await run_endpoint_function(
+..\..\..\staging\.venv\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
+    return await run_in_threadpool(
+..\..\..\staging\.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\..\..\staging\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\staging\.venv\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\routes.py:39: in create_request
+    return service.create_request(body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services.py:58: in create_request
+    request_id = database.insert_request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <sqlite3.Connection object at 0x000001FD0DF9F1F0>, title = "O'Brien"
+description = '', author_id = 1
+items = [{'name': 'Ковдра', 'quantity': 20, 'unit': 'pcs'}]
+created_at = '2026-12-24T00:19:42Z'
+
+    def insert_request(conn, title, description, author_id, items, created_at):
+>       request_id = conn.execute(
+            f"INSERT INTO requests (title, description, author_id, created_at) VALUES ('{title}', ?, ?, ?)",
+            (description, author_id, created_at)).lastrowid
+E       sqlite3.OperationalError: near "Brien": syntax error
+
+app\database.py:87: OperationalError
+=========================== short test summary info ===========================
+FAILED tests/test_gaps.py::test_title_with_apostrophe - sqlite3.OperationalEr...
+1 failed, 137 passed in 7.82s

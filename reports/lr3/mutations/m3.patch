@@ -1,0 +1,15 @@
+diff --git a/app/database.py b/app/database.py
+index 92881e7..4a77fcc 100644
+--- a/app/database.py
++++ b/app/database.py
+@@ -85,8 +85,8 @@ def select_volunteers(conn):
+ 
+ def insert_request(conn, title, description, author_id, items, created_at):
+     request_id = conn.execute(
+-        "INSERT INTO requests (title, description, author_id, created_at) VALUES (?, ?, ?, ?)",
+-        (title, description, author_id, created_at)).lastrowid
++        f"INSERT INTO requests (title, description, author_id, created_at) VALUES ('{title}', ?, ?, ?)",
++        (description, author_id, created_at)).lastrowid
+     conn.executemany(
+         "INSERT INTO items (request_id, name, quantity, unit) VALUES (?, ?, ?, ?)",
+         [(request_id, i["name"], i["quantity"], i["unit"]) for i in items])

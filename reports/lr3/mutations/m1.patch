@@ -1,0 +1,12 @@
+diff --git a/app/services.py b/app/services.py
+index e1a980f..281b427 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -8,6 +8,7 @@ TRANSITIONS = {
+     "NEW": ("APPROVED", "REJECTED"),
+     "APPROVED": ("PACKED", "REJECTED"),
+     "PACKED": ("DELIVERED",),
++    "DELIVERED": ("NEW",),
+ }
+ COMPLETED = ("DELIVERED", "REJECTED")
+ 
