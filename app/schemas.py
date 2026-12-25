@@ -22,20 +22,12 @@ def check_volunteer(value):
     return value
 
 
-def check_encodable(value):
-    # JSON дозволяє "\ud800", але такий рядок не записати в UTF-8
-    if any("\ud800" <= ch <= "\udfff" for ch in value):
-        raise ValueError("text contains invalid Unicode characters")
-    return value
-
-
 VolunteerId = Annotated[int, AfterValidator(check_volunteer)]
 
 
 def trimmed(low, high):
     """Рядок, довжину якого перевіряють після видалення крайніх пробілів."""
-    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=low, max_length=high),
-                     AfterValidator(check_encodable)]
+    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=low, max_length=high)]
 
 
 class StrictModel(BaseModel):
@@ -51,7 +43,7 @@ class ItemCreate(StrictModel):
 
 class RequestCreate(StrictModel):
     title: trimmed(3, 120)
-    description: Annotated[str, Field(max_length=2000), AfterValidator(check_encodable)] = ""
+    description: str = Field("", max_length=2000)
     author_id: VolunteerId
     items: list[ItemCreate] = Field(min_length=1, max_length=50)
 
