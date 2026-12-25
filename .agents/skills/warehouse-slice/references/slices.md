@@ -30,3 +30,10 @@
 - Читати: docs/requirements.md — §4.7, US-08; docs/api-contract.md — маршрут 4
 - Критерії: US-08 (AC-08-01…AC-08-04)
 - Сценарії: T04, T05, T06
+
+## E. Порада AI (FR-08)
+- Код (app/): triage.py, rules.py, providers.py, routes.py; дані: data/category_cards.json
+- Тести (tests/): test_triage.py; провайдера замінює MockLLM, мережа не потрібна
+- Читати: docs/requirements.md — §4.8, §5.2; docs/api-contract.md — маршрут 10
+- Критерії: US-05 (AC-05-01…AC-05-09)
+- Не змінювати: data/triage-*.jsonl, правила rules.py після оцінювання, запис запитів у services.py
