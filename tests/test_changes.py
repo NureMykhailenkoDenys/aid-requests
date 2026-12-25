@@ -1,4 +1,6 @@
 """Зріз B: зміни й стани (US-03, US-04, US-06)."""
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 STATUSES = ["NEW", "APPROVED", "PACKED", "DELIVERED", "REJECTED"]
@@ -157,3 +159,11 @@ def test_transition_matrix(client, make_in, current, new):  # T09, T10, розд
     ok = current == new or (current, new) in ALLOWED
     assert set_status(client, before["id"], new).status_code == (200 if ok else 409)
     assert read(client, before["id"])["status"] == (new if ok else current)
+
+
+def test_concurrent_status_changes(client, make_in):  # V-05: перевірка і запис неподільні
+    for _ in range(10):
+        request_id = make_in("APPROVED")["id"]
+        with ThreadPoolExecutor(2) as pool:
+            codes = pool.map(lambda s: set_status(client, request_id, s).status_code, ["PACKED", "REJECTED"])
+        assert sorted(codes) == [200, 409]

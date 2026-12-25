@@ -37,3 +37,13 @@ def test_comment_invalid_422(client, make, body, code):  # T11, AC-07-02
 def test_comment_unknown_request_404(client):  # T12, AC-07-03
     assert client.post("/requests/999/comments", json={"author_id": 1, "text": "ок"}).status_code == 404
     assert client.get("/requests/999/comments").status_code == 404
+
+
+@pytest.mark.parametrize("path", [["REJECTED"], ["APPROVED", "PACKED", "DELIVERED"]])
+def test_comment_on_completed_allowed(client, make, path):  # T12, AC-07-04
+    url = f"/requests/{make()['id']}"
+    client.patch(url, json={"responsible_id": 1})
+    for status in path:
+        assert client.patch(f"{url}/status", json={"status": status, "volunteer_id": 1}).status_code == 200
+    r = client.post(f"{url}/comments", json={"author_id": 2, "text": "Дякуємо"})
+    assert r.status_code == 201
