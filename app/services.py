@@ -26,7 +26,9 @@ class Conflict(Exception):
 
 def matches_status(request, value):
     """value=None - не фільтрувати; інакше точне порівняння. Вхід не змінюється."""
-    raise NotImplementedError
+    if value is None:
+        return True
+    return request["status"] == value
 
 
 def matches_urgency(request, value):
