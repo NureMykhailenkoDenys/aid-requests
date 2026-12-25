@@ -7,8 +7,8 @@
   "schema_valid": "N/A",
   "fallback": "20/20",
   "latency_ms": {
-    "median": 0.591,
-    "max": 0.923,
+    "median": 0.532,
+    "max": 0.897,
     "count": 20
   },
   "errors": []

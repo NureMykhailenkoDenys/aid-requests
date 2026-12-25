@@ -1,0 +1,5 @@
+{"raw": "{\"action\": \"finish\", \"suggestion\": {\"category\": \"clothes\", \"urgency\": \"low\", \"summary\": \"Замінити справну, але вицвілу постільну білизну.\"}}"}
+{"raw": "{\"action\": \"lookup_card\", \"card_id\": \"C-MEDICINE\"}"}
+{"raw": "{\"action\": \"finish\", \"suggestion\": {\"category\": \"medicine\", \"urgency\": \"high\", \"summary\": \"Єдиний тонометр зламався, людям із гіпертонією нічим виміряти тиск.\"}}"}
+{"raw": "{"}
+{"error": "timeout"}
