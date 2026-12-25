@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS comments (
 
 REQUEST_SELECT = ("SELECT id, title, description, status, category, urgency, responsible_id, "
                   "author_id, created_at FROM requests")
+COMMENT_SELECT = "SELECT id, request_id, author_id, text, created_at FROM comments"
 VOLUNTEERS = [(1, "Волонтер А"), (2, "Волонтер Б"), (3, "Волонтер В")]
 
 
@@ -105,3 +106,15 @@ def select_request(conn, request_id):
 
 def select_requests(conn):
     return [with_items(conn, r) for r in conn.execute(REQUEST_SELECT + " ORDER BY id").fetchall()]
+
+
+def insert_comment(conn, request_id, author_id, text, created_at):
+    comment_id = conn.execute(
+        "INSERT INTO comments (request_id, author_id, text, created_at) VALUES (?, ?, ?, ?)",
+        (request_id, author_id, text, created_at)).lastrowid
+    return dict(conn.execute(COMMENT_SELECT + " WHERE id = ?", (comment_id,)).fetchone())
+
+
+def select_comments(conn, request_id):
+    return [dict(r) for r in conn.execute(COMMENT_SELECT + " WHERE request_id = ? ORDER BY id",
+                                          (request_id,))]

@@ -44,3 +44,8 @@ class RequestCreate(StrictModel):
     description: Annotated[str, Field(max_length=2000), AfterValidator(check_encodable)] = ""
     author_id: VolunteerId
     items: list[ItemCreate] = Field(min_length=1, max_length=50)
+
+
+class CommentCreate(StrictModel):
+    author_id: VolunteerId
+    text: trimmed(1, 1000)
