@@ -1,7 +1,7 @@
 """Оцінювання поради на контрольних запитах.
 
-    python scripts/evaluate_triage.py                          правила, 20 контрольних запитів
-    python scripts/evaluate_triage.py --data data/triage-dev.jsonl --run-id rules-dev
+    python scripts/evaluate_triage.py                               правила, 20 контрольних запитів
+    python scripts/evaluate_triage.py --data data/triage-new.jsonl --run-id rules-v2-new
 
 Порадник отримує лише назву, опис і позиції; еталонні мітки бачить тільки цей скрипт.
 Результат: reports/lr4/<run-id>.jsonl (рядок на запит) і reports/lr4/<run-id>-metrics.json."""
@@ -66,7 +66,7 @@ def save(name, text):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default=ROOT / "data" / "triage-test.jsonl")
-    parser.add_argument("--run-id", default="rules-test")
+    parser.add_argument("--run-id", default="rules-v2")
     args = parser.parse_args()
     advisor = Advisor()
     rows = [row(args.run_id, example, advisor) for example in load(args.data)]
