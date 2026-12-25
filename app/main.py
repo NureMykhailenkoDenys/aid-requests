@@ -10,16 +10,18 @@ from fastapi.responses import JSONResponse, Response
 from app.database import Database
 from app.routes import router
 from app.services import Conflict, Forbidden, NotFound, RequestService
+from app.triage import advisor_from_env
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "app.db"
 
 
-def create_app(db_path=None):
-    """Тести передають db_path явно (tmp_path); інакше WAREHOUSE_DB або data/app.db."""
+def create_app(db_path=None, advisor=None):
+    """Тести передають db_path і advisor явно; інакше WAREHOUSE_DB або data/app.db та змінні TRIAGE_*."""
     db = Database(db_path or os.environ.get("WAREHOUSE_DB") or DEFAULT_DB)
     db.init()
     app = FastAPI(title="Облік запитів волонтерського складу")
     app.state.service = RequestService(db)
+    app.state.advisor = advisor or advisor_from_env()
     app.include_router(router)
 
     # відмови -> коди HTTP (docs/requirements.md, розділ 7)

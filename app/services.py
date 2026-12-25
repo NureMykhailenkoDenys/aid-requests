@@ -72,6 +72,13 @@ class RequestService:
         with self.db.transaction() as conn:
             return self._existing(conn, request_id)
 
+    def get_open_request(self, request_id):
+        """Запит для поради: завершеному вона вже не потрібна (AC-05-06)."""
+        request = self.get_request(request_id)
+        if request["status"] in COMPLETED:
+            raise Conflict("Completed request cannot be changed")
+        return request
+
     def update_request(self, request_id, data):
         with self.db.transaction(write=True) as conn:
             request = self._existing(conn, request_id)

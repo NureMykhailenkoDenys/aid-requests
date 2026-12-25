@@ -68,3 +68,10 @@ def add_comment(request_id: RequestId, body: CommentCreate, service: Service):
 @router.get("/requests/{request_id}/comments")
 def list_comments(request_id: RequestId, service: Service):
     return service.list_comments(request_id)
+
+
+@router.post("/requests/{request_id}/triage")
+def advise(request_id: RequestId, service: Service, request: Request):
+    # транзакцію читання вже завершено, тому повільний провайдер не блокує базу
+    advice, _ = request.app.state.advisor.advise(service.get_open_request(request_id))
+    return advice
