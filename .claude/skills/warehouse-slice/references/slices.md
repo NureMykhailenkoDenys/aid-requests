@@ -21,7 +21,7 @@
 - Код (app/): schemas.py, services.py, routes.py, database.py
 - Тести (tests/): test_comments.py
 - Читати: docs/requirements.md — §4.4, §5.2; docs/api-contract.md — маршрути 8, 9
-- Критерії: US-07 (AC-07-01…AC-07-04)
+- Критерії: US-07 (AC-07-01…AC-07-04); для AC-07-04 потрібна зміна статусу зі зрізу B
 - Сценарії: T11, T12
 
 ## D. Фільтри
