@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Request
 
-from app.schemas import CommentCreate, RequestCreate
+from app.schemas import CommentCreate, RequestCreate, RequestPatch, StatusChange
 from app.services import RequestService
 
 router = APIRouter()
@@ -40,6 +40,16 @@ def list_requests(service: Service):
 @router.get("/requests/{request_id}")
 def get_request(request_id: RequestId, service: Service):
     return service.get_request(request_id)
+
+
+@router.patch("/requests/{request_id}")
+def update_request(request_id: RequestId, body: RequestPatch, service: Service):
+    return service.update_request(request_id, body)
+
+
+@router.patch("/requests/{request_id}/status")
+def change_status(request_id: RequestId, body: StatusChange, service: Service):
+    return service.change_status(request_id, body)
 
 
 @router.post("/requests/{request_id}/comments", status_code=201)

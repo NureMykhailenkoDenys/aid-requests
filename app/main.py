@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse, Response
 
 from app.database import Database
 from app.routes import router
-from app.services import NotFound, RequestService
+from app.services import Conflict, Forbidden, NotFound, RequestService
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "app.db"
 
@@ -32,5 +32,13 @@ def create_app(db_path=None):
     @app.exception_handler(NotFound)
     def not_found(request, exc):
         return JSONResponse({"detail": str(exc)}, 404)
+
+    @app.exception_handler(Forbidden)
+    def forbidden(request, exc):
+        return JSONResponse({"detail": str(exc)}, 403)
+
+    @app.exception_handler(Conflict)
+    def conflict(request, exc):
+        return JSONResponse({"detail": str(exc)}, 409)
 
     return app

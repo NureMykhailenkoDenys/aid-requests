@@ -108,6 +108,14 @@ def select_requests(conn):
     return [with_items(conn, r) for r in conn.execute(REQUEST_SELECT + " ORDER BY id").fetchall()]
 
 
+def update_request(conn, request):
+    """Записує всі змінювані поля запиту одним UPDATE."""
+    conn.execute(
+        "UPDATE requests SET status = ?, category = ?, urgency = ?, responsible_id = ? WHERE id = ?",
+        (request["status"], request["category"], request["urgency"], request["responsible_id"],
+         request["id"]))
+
+
 def insert_comment(conn, request_id, author_id, text, created_at):
     comment_id = conn.execute(
         "INSERT INTO comments (request_id, author_id, text, created_at) VALUES (?, ?, ?, ?)",

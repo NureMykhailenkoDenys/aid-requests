@@ -1,9 +1,19 @@
 """Схеми входу (docs/requirements.md, розділ 4): типи, обов'язковість, невідомі поля, довжини."""
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 Unit = Literal["pcs", "pack", "kg", "l", "set"]
+Category = Literal["food", "medicine", "clothes", "equipment"]
+Urgency = Literal["low", "medium", "high"]
+Status = Literal["NEW", "APPROVED", "PACKED", "DELIVERED", "REJECTED"]
 
 
 def check_volunteer(value):
@@ -44,6 +54,24 @@ class RequestCreate(StrictModel):
     description: Annotated[str, Field(max_length=2000), AfterValidator(check_encodable)] = ""
     author_id: VolunteerId
     items: list[ItemCreate] = Field(min_length=1, max_length=50)
+
+
+class RequestPatch(StrictModel):
+    # типове None не перевіряється: пропущене поле допустиме, явний null -> 422 (розділ 6)
+    category: Category = None
+    urgency: Urgency = None
+    responsible_id: VolunteerId | None = None
+
+    @model_validator(mode="after")
+    def check_not_empty(self):
+        if not self.model_fields_set:
+            raise ValueError("at least one field is required")
+        return self
+
+
+class StatusChange(StrictModel):
+    status: Status
+    volunteer_id: VolunteerId
 
 
 class CommentCreate(StrictModel):

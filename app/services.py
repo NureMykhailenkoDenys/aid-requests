@@ -3,9 +3,25 @@ from datetime import datetime, timezone
 
 from app import database
 
+# дозволені переходи (розділ 5.1); повтор поточного статусу переходом не є
+TRANSITIONS = {
+    "NEW": ("APPROVED", "REJECTED"),
+    "APPROVED": ("PACKED", "REJECTED"),
+    "PACKED": ("DELIVERED",),
+}
+COMPLETED = ("DELIVERED", "REJECTED")
+
 
 class NotFound(Exception):
     """Запиту не існує -> 404."""
+
+
+class Forbidden(Exception):
+    """Статус змінює не відповідальний -> 403."""
+
+
+class Conflict(Exception):
+    """Операція суперечить стану запиту -> 409."""
 
 
 def utc_now():
@@ -34,6 +50,29 @@ class RequestService:
     def get_request(self, request_id):
         with self.db.transaction() as conn:
             return self._existing(conn, request_id)
+
+    def update_request(self, request_id, data):
+        with self.db.transaction(write=True) as conn:
+            request = self._existing(conn, request_id)
+            if request["status"] in COMPLETED:
+                raise Conflict("Completed request cannot be changed")
+            updated = {**request, **data.model_dump(exclude_unset=True)}
+            database.update_request(conn, updated)
+            return updated
+
+    def change_status(self, request_id, data):
+        with self.db.transaction(write=True) as conn:
+            request = self._existing(conn, request_id)
+            if request["responsible_id"] != data.volunteer_id:
+                raise Forbidden("Only the responsible volunteer can change status")
+            current = request["status"]
+            if data.status == current:
+                return request
+            if data.status not in TRANSITIONS.get(current, ()):
+                raise Conflict(f"Transition {current} -> {data.status} is not allowed")
+            updated = {**request, "status": data.status}
+            database.update_request(conn, updated)
+            return updated
 
     def add_comment(self, request_id, data):
         with self.db.transaction(write=True) as conn:
