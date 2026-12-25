@@ -38,6 +38,7 @@
 | 7 | `PATCH /requests/{id}/status` | `status`, `volunteer_id` | 200 `Request` | 422; 404; 403 – не відповідальний; 409 – заборонений перехід |
 | 8 | `POST /requests/{id}/comments` | `author_id`, `text` | 201 `Comment` | 422; 404 |
 | 9 | `GET /requests/{id}/comments` | – | 200 `[Comment]` | 404; 422 |
+| 10 | `POST /requests/{id}/triage` | – | 200 `Advice` | 422; 404; 409 – запит завершено |
 
 ## Приклади
 
@@ -147,4 +148,29 @@ POST /requests/999/comments
 
 404 Not Found
 {"detail": "Request not found"}
+```
+
+### 10. POST /requests/{id}/triage
+
+Поля відповіді – [requirements.md, розділ 4.8](requirements.md#48-порада-ф). Збій провайдера не є помилкою маршруту: повертається 200 із порадою за правилами.
+
+```http
+POST /requests/2/triage
+
+200 OK
+{"request_id": 2,
+ "suggestion": {"category": "medicine", "urgency": "high", "summary": "Потрібно: Інсулін (10 уп). У двох пацієнтів закінчився інсулін."},
+ "source": "rule_based", "fallback_used": true, "error_code": "disabled",
+ "needs_review": true, "retrieved_card_ids": [], "latency_ms": 0.21}
+```
+
+Прийняти пораду – надіслати `PATCH /requests/2` з `{"category": "medicine", "urgency": "high"}`.
+
+Помилка: запит завершено.
+
+```http
+POST /requests/5/triage
+
+409 Conflict
+{"detail": "Completed request cannot be changed"}
 ```
