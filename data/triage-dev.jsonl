@@ -1,0 +1,4 @@
+{"id": "D01", "title": "Продуктові набори для гуртожитку", "description": "У гуртожитку живуть 40 переселенців. Запасу їжі вистачить приблизно на тиждень.", "items": ["Крупа", "Консерви"], "expected_category": "food", "expected_urgency": "medium"}
+{"id": "D02", "title": "Інсулін для громади", "description": "У двох пацієнтів закінчився інсулін. Без нього є загроза життю.", "items": ["Інсулін"], "expected_category": "medicine", "expected_urgency": "high"}
+{"id": "D03", "title": "Зимові куртки", "description": "Планове поповнення на наступний сезон. Поточних потреб немає.", "items": ["Куртка"], "expected_category": "clothes", "expected_urgency": "low"}
+{"id": "D04", "title": "Генератор для пункту обігріву", "description": "Генератор вмикається через раз, електрика в будівлі зазвичай є.", "items": ["Генератор", "Кабель"], "expected_category": "equipment", "expected_urgency": "medium"}
