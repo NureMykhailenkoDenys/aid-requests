@@ -84,6 +84,13 @@ Invoke-RestMethod "http://127.0.0.1:8000/requests?view=urgent"
 | [docs/lab-03.md](docs/lab-03.md), [reports/lr3/](reports/lr3/) | Звіт ЛР3, мутації, покриття, Bandit |
 | [docs/lab-04.md](docs/lab-04.md), [reports/lr4/](reports/lr4/) | Звіт ЛР4, результати оцінювання поради |
 
+## Відео захисту
+
+- ЛР1: https://youtu.be/nfateCjemhg
+- ЛР2: https://youtu.be/kFP1x6Gw6nQ
+- ЛР3: https://youtu.be/pdeHFIJCEdA
+- ЛР4: https://youtu.be/-ftMeCYccSQ
+
 ## Навчальні обмеження
 
 Сервіс працює лише локально на `127.0.0.1` із вигаданими даними. Автентифікації немає: три волонтери (Волонтер А, Волонтер Б, Волонтер В) є тестовим довідником. Персональні дані отримувачів допомоги в запити не вносяться.
